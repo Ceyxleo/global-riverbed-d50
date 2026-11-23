@@ -1,0 +1,86 @@
+file,column,type,unit,description,missing
+D50_observations.csv,HYRIV_ID,integer,,HydroRIVERS v1.0 reach identifier; one row per reach,never
+D50_observations.csv,latitude,float,degrees north (EPSG:4326),"Where the D50 was measured: the sample site, or the mean position of the sample sites on the reach",never
+D50_observations.csv,longitude,float,degrees east (EPSG:4326),As latitude,never
+D50_observations.csv,d50_mm,float,mm,"Observed median grain size of the riverbed: the mean D50 of the sample sites matched to the reach (each site carrying the mean D50 of its samples)",never
+D50_observations.csv,region,text,,"""CONUS"" (USGS and USACE sieve analyses) or ""outside CONUS"" (published sources)",never
+D50_observations.csv,country,text,,Country of the reach,never
+D50_observations.csv,source,text,,"""USGS"" (Water Quality Portal), ""USACE"" (Gaines and Priestas, 2016) or the published source as named in D50_sources.csv",never
+D50_observations.csv,split,text,,"""training"" (1,568 reaches: fit the trees), ""testing"" (673: decide when to stop adding trees) or ""evaluation"" (961: never used for fitting, early stopping, tuning or predictor selection)",never
+D50_sample_sites_CONUS.csv,site_id,text,,"""USGS:<station number>"" or ""USACE:<sample name>""",never
+D50_sample_sites_CONUS.csv,source,text,,USGS or USACE,never
+D50_sample_sites_CONUS.csv,name,text,,USGS station name or USACE reach name,never
+D50_sample_sites_CONUS.csv,latitude,float,degrees north (EPSG:4326),Position of the sample site,never
+D50_sample_sites_CONUS.csv,longitude,float,degrees east (EPSG:4326),Position of the sample site,never
+D50_sample_sites_CONUS.csv,d50_mm,float,mm,"D50 of the site: the mean of its samples' D50, each interpolated from the sieve analysis",never
+D50_sample_sites_CONUS.csv,n_samples,integer,,Number of samples (grain-size analyses) at the site,never
+D50_sample_sites_CONUS.csv,NHDPlus_COMID,integer,,NHDPlus v2 flowline the USGS NLDI service returned for the site,empty if no flowline was found
+D50_sample_sites_CONUS.csv,HYRIV_ID,integer,,HydroRIVERS reach the site's flowline was matched to; the observation of that reach is in D50_observations.csv,empty unless matching is 'matched'
+D50_sample_sites_CONUS.csv,matching,text,,"Where the matching stopped: ""matched""; ""no NHDPlus flowline at the site""; ""a USGS value was kept for its flowline"" (USACE site on a flowline with a USGS station); ""flowline missing from the NHDPlus fabric""; ""flowline drainage area below 10 km2""; ""flowline not matched to a HydroRIVERS reach"" (no reach within 2 km, overlap below 30 %, or another flowline matched the reach better)",never
+D50_sample_sites_outside_CONUS.csv,site_id,text,,Running number of the site in this file,never
+D50_sample_sites_outside_CONUS.csv,river,text,,River name as given in the source,never
+D50_sample_sites_outside_CONUS.csv,reach,text,,Reach or site name as given in the source,often empty
+D50_sample_sites_outside_CONUS.csv,country,text,,Country,never
+D50_sample_sites_outside_CONUS.csv,latitude,float,degrees north (EPSG:4326),"Position of the sample site, from the source or digitized from its maps",never
+D50_sample_sites_outside_CONUS.csv,longitude,float,degrees east (EPSG:4326),As latitude,never
+D50_sample_sites_outside_CONUS.csv,d50_mm,float,mm,D50 of the site (the mean of its samples where the source reports several),never
+D50_sample_sites_outside_CONUS.csv,source,text,,Published source as named in D50_sources.csv,never
+D50_sources.csv,country,text,,Country or countries of the sample sites,never
+D50_sources.csv,source,text,,Short name of the source (one row of Table S1; a row can combine several publications of one dataset),never
+D50_sources.csv,samples,integer,,Number of samples (grain-size analyses) taken from the source,never
+D50_sources.csv,sample_sites,integer,,Number of sample sites in D50_sample_sites_outside_CONUS.csv,never
+D50_sources.csv,observations,integer,,"Number of observations (reaches) in D50_observations.csv; 0 when all its sites share reaches with sites of other sources",never
+D50_sources.csv,references,text,,"Full reference(s), one per line",never
+D50_sources.csv,doi,text,,"DOI(s) of the reference(s), separated by ""; """,empty if none
+D50_sources.csv,names_in_inputs,text,,"Name(s) of the source in the input files of the code (input/global_d50_*_merged.csv), separated by "" | """,never
+D50_predictions.parquet,HYRIV_ID,int64,,HydroRIVERS v1.0 reach identifier; all 8 477 883 reaches,never
+D50_predictions.parquet,d50_mm,float32,mm,Predicted median grain size of the riverbed,never
+D50_predictions.parquet,log2_d50_um,float32,log2(micrometres),The model's output: log2 of D50 in micrometres (d50_mm = 2 ** log2_d50_um / 1000),never
+D50_predictions.parquet,DI,float64,dimensionless,"Dissimilarity index (Meyer and Pebesma, 2021): distance to the nearest of the 2,241 training and testing observations in the predictor space (standardised on those observations, each predictor weighted by its mean absolute SHAP value), divided by the mean distance between those observations",never
+D50_predictions.parquet,aoa_level,int8,,"Applicability level: 1 = DI <= 0.3841, inside the area of random cross-validation (KGE 0.77); 2 = DI <= 0.6418, 5-degree block cross-validation (KGE 0.58); 3 = DI <= 0.7683, kNNDM cross-validation (KGE 0.36); 0 = outside all three",never
+model.zip/selected_predictors.csv,predictor,text,,RiverATLAS v1.0 attribute name,never
+model.zip/selected_predictors.csv,column_in_model,integer,,Position of the predictor in the model's input matrix,never
+model.zip/selected_predictors.csv,description,text,,Attribute description (RiverATLAS catalog),never
+model.zip/selected_predictors.csv,spatial_extent,text,,"""in reach catchment"" or ""in total watershed upstream of reach pour point""",empty for attributes of the reach itself (distances)
+model.zip/selected_predictors.csv,units,text,,Units of the untransformed attribute,empty if dimensionless
+model.zip/selected_predictors.csv,shap_rank,integer,,Rank by mean absolute SHAP value on the training reaches,never
+model.zip/selected_predictors.csv,mean_abs_shap_log2,float,log2(micrometres),Mean absolute SHAP value on the 1 568 training reaches,never
+model.zip/selected_predictors.csv,spearman_rho_value_shap,float,,Spearman correlation between the predictor's value and its SHAP value (sign of its effect),never
+model.zip/hyperparameters.csv,parameter,text,,XGBoost parameter,never
+model.zip/hyperparameters.csv,value,text,,Value used for the final model,never
+model.zip/transform_params.csv,feature,text,,Predictor,never
+model.zip/transform_params.csv,lambda,float,,Yeo-Johnson exponent,never
+model.zip/transform_params.csv,mean,float,,Mean of the Yeo-Johnson-transformed values over all reaches (subtracted),never
+model.zip/transform_params.csv,std,float,,Standard deviation of the transformed values over all reaches (divided by),never
+model.zip/performance.csv,split,text,,"training, testing or evaluation (see D50_observations.csv)",never
+model.zip/performance.csv,region,text,,"all, CONUS or outside CONUS",never
+model.zip/performance.csv,n,integer,,Number of observations,never
+model.zip/performance.csv,KGE,float,,Kling-Gupta efficiency (2009) of log2 D50,never
+model.zip/performance.csv,r,float,,Pearson correlation of observed and predicted log2 D50,never
+model.zip/performance.csv,R2,float,,Coefficient of determination of log2 D50,never
+model.zip/performance.csv,MASE,float,,Mean absolute error of log2 D50 divided by the geometric mean of the absolute observed log2 D50,never
+model.zip/performance.csv,factor,float,,"Typical multiplicative error: 2 ** median |predicted - observed| (log2)",never
+model.zip/performance.csv,bias,float,,"Median multiplicative bias: 2 ** median (predicted - observed) (log2)",never
+model.zip/performance.csv,sd_obs,float,log2(micrometres),Standard deviation of the observed log2 D50,never
+model.zip/aoa_levels.csv,design,text,,"Cross-validation design: random, block5 (5-degree blocks) or knndm",never
+model.zip/aoa_levels.csv,level,integer,,Applicability level the design defines,never
+model.zip/aoa_levels.csv,threshold,float,,DI threshold of the design,never
+model.zip/aoa_levels.csv,network_share,float,fraction,Share of the 8 477 883 reaches with DI at or below the threshold,never
+model.zip/aoa_levels.csv,network_reaches,integer,,Number of those reaches,never
+model.zip/aoa_levels.csv,reaches_inside,integer,,Training and testing observations with DI at or below the threshold,never
+model.zip/aoa_levels.csv,KGE_inside,float,,KGE of the design's out-of-fold predictions on those observations,never
+model.zip/aoa_levels.csv,r_inside,float,,Pearson r of the same,never
+model.zip/aoa_levels.csv,error_factor_inside,float,,Geometric-mean error factor (2 ** mean |log2 error|) of the same,never
+model.zip/error_profile.csv,di_band,text,,DI band,never
+model.zip/error_profile.csv,n_cv,integer,,Training and testing observations in the band (random cross-validation),never
+model.zip/error_profile.csv,cv_abs_log2_error,float,log2,Mean absolute out-of-fold log2 error in the band,empty if no observations
+model.zip/error_profile.csv,cv_error_factor,float,,2 ** cv_abs_log2_error,empty if no observations
+model.zip/error_profile.csv,n_heldout,integer,,Evaluation observations in the band,never
+model.zip/error_profile.csv,heldout_abs_log2_error,float,log2,Mean absolute log2 error of the evaluation observations in the band,empty if no observations
+model.zip/error_profile.csv,heldout_error_factor,float,,2 ** heldout_abs_log2_error,empty if no observations
+model.zip/error_profile.csv,network_reaches,integer,,Reaches of the network in the band,never
+model.zip/error_profile.csv,network_pct,float,percent,Share of the network in the band,never
+model.zip/error_profile_designs.csv,design,text,,"random, block5 or knndm",never
+model.zip/error_profile_designs.csv,di_band,text,,DI band,never
+model.zip/error_profile_designs.csv,n,integer,,Training and testing observations in the band,never
+model.zip/error_profile_designs.csv,error_factor,float,,Geometric-mean error factor of the design's out-of-fold predictions in the band,empty if no observations

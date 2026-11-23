@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and the data record."
+title: "Global riverbed median grain size (D50) for 8.5 million river reaches: code"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Ceyxleo/global-riverbed-d50"
+authors:
+  - family-names: Gerasimova
+    given-names: Kseniia A.
+    affiliation: "University of Houston"
+  - family-names: Li
+    given-names: Lingbo
+    affiliation: "Lehigh University"
+  - family-names: Li
+    given-names: Hong-Yi
+    affiliation: "Lehigh University"
+  - family-names: Rahaman
+    given-names: Ahmmed Z.
+    affiliation: "Lehigh University"
+  - family-names: Papanicolaou
+    given-names: Athanasios N.
+    affiliation: "National Laboratory for Agriculture and the Environment, USDA ARS"
+  - family-names: Leung
+    given-names: L. Ruby
+    affiliation: "Pacific Northwest National Laboratory"
+preferred-citation:
+  type: article
+  title: "A global riverbed median grain-size (D50) map for 8.5 million reaches"
+  journal: "Earth System Science Data (in preparation)"
+  year: 2026
+  authors:
+    - family-names: Gerasimova
+      given-names: Kseniia A.
+    - family-names: Li
+      given-names: Lingbo
+    - family-names: Li
+      given-names: Hong-Yi
+    - family-names: Rahaman
+      given-names: Ahmmed Z.
+    - family-names: Papanicolaou
+      given-names: Athanasios N.
+    - family-names: Leung
+      given-names: L. Ruby

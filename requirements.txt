@@ -1,0 +1,23 @@
+# Exact direct dependencies; install the package with:
+#   python -m pip install -e .
+# macOS only: xgboost needs the OpenMP runtime -> `brew install libomp`.
+
+# data pipeline (scripts/s00-s08)
+geopandas==1.1.4
+httpx==0.28.1
+numpy==2.3.5
+pandas==2.2.3
+pyarrow==25.0.0
+pyogrio==0.13.0
+pyproj==3.7.2
+shapely==2.1.2
+
+# modeling (scripts/m01-m13)
+joblib==1.5.3
+matplotlib==3.11.1    # not used for plotting here: shap imports it
+optuna==4.9.0
+scikit-learn==1.9.0
+scipy==1.18.0
+shap==0.52.0
+tqdm==4.70.0
+xgboost==3.3.0

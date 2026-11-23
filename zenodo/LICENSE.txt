@@ -1,0 +1,26 @@
+Global riverbed median grain size (D50): observations and a map for 8.5 million river reaches, version 1.0
+Copyright 2026 Kseniia A. Gerasimova, Lingbo Li, Hong-Yi Li, Ahmmed Z. Rahaman, Athanasios N. Papanicolaou,
+L. Ruby Leung
+
+This record is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/legalcode, with the exceptions below.  Please cite the paper
+(README.md) and, for observations of a given published source, the original publication (D50_sources.csv).
+
+Exceptions and third-party data
+
+1. reproduction_inputs.zip, design_matrices/train.parquet, test.parquet and network_predictors.parquet:
+   the predictor values are transformed attributes of RiverATLAS v1.0 (Linke et al., 2019,
+   https://www.hydrosheds.org/hydroatlas).  Each column keeps the licence that the RiverATLAS v1.0 catalog
+   gives it, CC BY 4.0 or the Open Data Commons Open Database License (ODbL 1.0,
+   https://opendatacommons.org/licenses/odbl/1-0/).  input/attributes_info_all.csv quotes the RiverATLAS
+   attribute descriptions (CC BY 4.0).
+2. reproduction_inputs.zip, output/usgs/, work/comid_cache.csv and work/nhd_flowlines.parquet: data of the
+   U.S. Geological Survey (Water Quality Portal, NLDI, NHDPlus v2 / Geospatial Fabric), in the U.S. public
+   domain.
+3. reproduction_inputs.zip, input/usace_bedsediment_data.csv: U.S. Army Corps of Engineers grain-size data
+   (Gaines and Priestas, 2016), a work of the U.S. Government.
+4. Not included: the HydroRIVERS v1.0 geometry and attributes (HydroSHEDS licence,
+   https://www.hydrosheds.org/products/hydrorivers) and the RiverATLAS v1.0 attribute table.  HYRIV_ID, the
+   HydroRIVERS reach identifier, is used only as a key.
+
+The data are provided "as is", without warranty of any kind.
