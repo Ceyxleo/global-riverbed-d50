@@ -5,7 +5,7 @@ Version 1.0 (November 2026).  Data record of
 > Gerasimova, K. A., Li, L., Li, H.-Y., Rahaman, A. Z., Papanicolaou, A. N., and Leung, L. R.: A global
 > riverbed median grain-size (D50) map for 8.5 million reaches, Earth Syst. Sci. Data (in preparation), 2026.
 
-Code: <https://github.com/Ceyxleo/global-riverbed-d50> ([code DOI, Zenodo]).
+Code: <https://github.com/Ceyxleo/global-riverbed-d50>, version 1.0.0 archived at <https://doi.org/10.5281/zenodo.24644502>.
 Correspondence: Hong-Yi Li (hol525@lehigh.edu).
 
 ## What is here
