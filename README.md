@@ -11,7 +11,7 @@ network, trains an XGBoost model on 19 HydroATLAS/HydroRIVERS attributes, predic
 HydroRIVERS reaches, and states for every reach how far it lies from the observations (dissimilarity index)
 and which cross-validated accuracy applies there (applicability level 0–3).
 
-The data products and the inputs needed to rerun this code are archived at **[data DOI, Zenodo]**.
+The data products and the inputs needed to rerun this code are archived on Zenodo: <https://doi.org/10.5281/zenodo.24457951>.
 
 ## Contents
 
